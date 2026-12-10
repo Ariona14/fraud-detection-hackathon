@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the Fraud: catch scam payments in seconds</title>
+<meta name="description" content="A beginner-friendly hackathon project on mobile payment fraud detection with a Random Forest and a tunable threshold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">Spot the Fraud</a>
+  <nav><a href="#how">How it works</a><a href="#cutoff">The cut-off</a><a href="#data">The data</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-text">
+    <h1>Catch the scam before the money lands.</h1>
+    <p>Instant payments settle in seconds, so a bank has almost no time to look twice. Our model gives every payment a fraud score the moment it is sent.</p>
+    <p class="hint">Watch the live feed. Then drag the cut-off and see what changes.</p>
+  </div>
+
+  <div class="feed" aria-label="Live payment feed demo">
+    <div class="stats">
+      <div><b id="sChecked">0</b><span>checked</span></div>
+      <div class="good"><b id="sCaught">0</b><span>scams caught</span></div>
+      <div class="bad"><b id="sMissed">0</b><span>scams missed</span></div>
+      <div class="warn"><b id="sFalse">0</b><span>false alarms</span></div>
+    </div>
+    <ul id="list" aria-live="off"></ul>
+    <div class="controls">
+      <label for="th">Cut-off: hold payments scoring <b id="thv">60</b> or more</label>
+      <input id="th" type="range" min="10" max="95" value="60">
+      <div class="scale"><span>strict</span><span>relaxed</span></div>
+      <div class="btns">
+        <button id="scam" class="btn red">Send a scam payment</button>
+        <button id="pause" class="btn ghost">Pause</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="block">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><h3>Read the clues</h3><p>Raw data is not enough. We build <b>features</b>: the payment type (transfer, cash-out, bill) and the balance change (did the account just get emptied?).</p></li>
+    <li><h3>Let a forest vote</h3><p>A <b>Random Forest</b> is hundreds of small decision trees. Each tree votes "scam" or "normal", and the share of votes becomes the fraud score.</p></li>
+    <li><h3>Choose the cut-off</h3><p>The score runs from 0 to 100. Payments at or above our <b>threshold</b> are held for a quick check, the rest go through.</p></li>
+  </ol>
+</section>
+
+<section id="cutoff" class="block split">
+  <div>
+    <h2>One slider, two kinds of mistakes</h2>
+    <p>No model is perfect, so the cut-off decides which mistake you prefer. Try it in the feed above.</p>
+  </div>
+  <div class="two">
+    <div class="note"><h3>Strict cut-off</h3><p>Catches almost every scam, but honest people get their payments held. More false alarms.</p></div>
+    <div class="note"><h3>Relaxed cut-off</h3><p>Customers are rarely bothered, but some scams slip through. More missed scams.</p></div>
+  </div>
+</section>
+
+<section id="data" class="block">
+  <h2>What the model learns from</h2>
+  <p>We use <b>PaySim</b>, a simulated mobile money dataset. It looks like real transactions, but no real person's data is involved.</p>
+  <div class="chips">
+    <span>type</span><span>amount</span><span>old balance</span><span>new balance</span><span>balance gap</span><span>account emptied?</span>
+  </div>
+  <p class="muted">Balance gap = old balance minus new balance minus amount. In honest payments this is zero, so anything else is a clue.</p>
+</section>
+</main>
+
+<footer>Hackathon project by <b>Swastik Poojary,Aditya Divekar,Parth Mhambhle,Tanmay Sawant</b>. Code: <a href="https://github.com/your-username/your-repo">GitHub</a></footer>
+<script src="js/main.js"></script>
+</body>
+</html>
